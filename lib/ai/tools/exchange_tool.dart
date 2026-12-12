@@ -94,25 +94,37 @@ class ExchangeTool implements FunctionTool {
     return FunctionResponse(call.name, result);
   }
 
+  // Frankfurter first; the second host serves the same ECB rates in the same
+  // format and is only asked when the first one fails.
+  static const _exchangeRateHosts = [
+    ('api.frankfurter.app', ''),
+    ('allratestoday.com', '/api/compat/frankfurter'),
+  ];
+
   Future<double> _fetchCurrencyExchangeRate(
     CurrencyRequest currencyRequest,
   ) async {
-    const frankfurterBaseUrl = 'api.frankfurter.app';
     final formattedDate = currencyRequest.currencyDate.format('yyyy-MM-dd');
-    final frankfurterUrl = Uri.https(frankfurterBaseUrl, '/$formattedDate', {
-      'from': currencyRequest.currencyFrom,
-      'to': currencyRequest.currencyTo,
-      'amount': currencyRequest.amountFrom.toString(),
-    });
-    final exchangeResult = await http.get(frankfurterUrl);
-    if (exchangeResult.statusCode == 200) {
-      final exchangeJson =
-          json.decode(exchangeResult.body) as Map<String, dynamic>;
-      if (exchangeJson.containsKey('rates')) {
-        final rates = exchangeJson['rates'] as Map<String, dynamic>;
-        if (rates.containsKey(currencyRequest.currencyTo)) {
-          return rates[currencyRequest.currencyTo]! as double;
+    for (final (host, pathPrefix) in _exchangeRateHosts) {
+      final exchangeUrl = Uri.https(host, '$pathPrefix/$formattedDate', {
+        'from': currencyRequest.currencyFrom,
+        'to': currencyRequest.currencyTo,
+        'amount': currencyRequest.amountFrom.toString(),
+      });
+      try {
+        final exchangeResult = await http.get(exchangeUrl);
+        if (exchangeResult.statusCode == 200) {
+          final exchangeJson =
+              json.decode(exchangeResult.body) as Map<String, dynamic>;
+          if (exchangeJson.containsKey('rates')) {
+            final rates = exchangeJson['rates'] as Map<String, dynamic>;
+            if (rates.containsKey(currencyRequest.currencyTo)) {
+              return (rates[currencyRequest.currencyTo]! as num).toDouble();
+            }
+          }
         }
+      } on Exception {
+        // Try the next host.
       }
     }
 
