@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math' as m;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_easy_animations/flutter_easy_animations.dart';
 import 'package:inspector_gadget/speech/view/stt_mixin.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:watch_it/watch_it.dart';
 
 class AudioRecordingWidget extends WatchingStatefulWidget {
@@ -25,7 +25,7 @@ class AudioRecordingState extends State<AudioRecordingWidget>
       duration: const Duration(seconds: 2),
       vsync: this,
     );
-    unawaited(_animationController.repeat(reverse: true));
+    _animationController.repeat(reverse: true);
 
     super.initState();
   }
@@ -43,9 +43,10 @@ class AudioRecordingState extends State<AudioRecordingWidget>
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        AnimateStyles.swing(
-          _animationController,
-          Icon(Icons.earbuds, size: mediaSize / 2.5),
+        AnimateStyled(
+          style: AnimateStyle.swing,
+          animation: _animationController,
+          child: Icon(Icons.earbuds, size: mediaSize / 2.5),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

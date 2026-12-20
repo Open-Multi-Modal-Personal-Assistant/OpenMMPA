@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:firebase_ai/firebase_ai.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_easy_animations/flutter_easy_animations.dart';
 import 'package:inspector_gadget/ai/service/ai_service.dart';
 import 'package:inspector_gadget/ai/service/generated_content_response.dart';
@@ -21,6 +20,7 @@ import 'package:inspector_gadget/speech/service/stt.dart';
 import 'package:inspector_gadget/speech/service/tts.dart';
 import 'package:inspector_gadget/speech/view/stt_mixin.dart';
 import 'package:inspector_gadget/speech/view/tts_mixin.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:progress_indicators/progress_indicators.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -58,7 +58,7 @@ class InteractionPageState extends State<InteractionPage>
       duration: const Duration(seconds: 2),
       vsync: this,
     );
-    unawaited(_animationController.repeat(reverse: true));
+    _animationController.repeat(reverse: true);
 
     GetIt.I.get<InteractionState>().setState(StateBase.waitingStateLabel);
     database = GetIt.I.get<DatabaseService>();
@@ -237,15 +237,17 @@ class InteractionPageState extends State<InteractionPage>
           sizing: StackFit.expand,
           children: [
             // 0: Waiting
-            AnimateStyles.swing(
-              _animationController,
-              outlinedIcon(context, Icons.hourglass_bottom, 200),
+            AnimateStyled(
+              style: AnimateStyle.swing,
+              animation: _animationController,
+              child: outlinedIcon(context, Icons.hourglass_bottom, 200),
             ),
             // 1: Recording phase
             GestureDetector(
-              child: AnimateStyles.pulse(
-                _animationController,
-                outlinedIcon(context, Icons.mic, 200),
+              child: AnimateStyled(
+                style: AnimateStyle.pulse,
+                animation: _animationController,
+                child: outlinedIcon(context, Icons.mic, 200),
               ),
               onTap: () async {
                 await stopSpeechRecording(
@@ -257,23 +259,26 @@ class InteractionPageState extends State<InteractionPage>
             ),
             // 2: STT phase
             GestureDetector(
-              child: AnimateStyles.rotateIn(
-                _animationController,
-                outlinedIcon(context, Icons.text_fields, 200),
+              child: AnimateStyled(
+                style: AnimateStyle.rotateIn,
+                animation: _animationController,
+                child: outlinedIcon(context, Icons.text_fields, 200),
               ),
             ),
             // 3: LLM phase
             GestureDetector(
-              child: AnimateStyles.swing(
-                _animationController,
-                outlinedIcon(context, Icons.science, 200),
+              child: AnimateStyled(
+                style: AnimateStyle.swing,
+                animation: _animationController,
+                child: outlinedIcon(context, Icons.science, 200),
               ),
             ),
             // 4: TTS phase: convert LLM response to speech locally or remote
             GestureDetector(
-              child: AnimateStyles.pulse(
-                _animationController,
-                outlinedIcon(context, Icons.transcribe, 200),
+              child: AnimateStyled(
+                style: AnimateStyle.pulse,
+                animation: _animationController,
+                child: outlinedIcon(context, Icons.transcribe, 200),
               ),
             ),
             // 5: Playback phase
@@ -287,9 +292,10 @@ class InteractionPageState extends State<InteractionPage>
                       overflow: TextOverflow.clip,
                       maxLines: 100,
                     )
-                  : AnimateStyles.pulse(
-                      _animationController,
-                      outlinedIcon(context, Icons.speaker, 200),
+                  : AnimateStyled(
+                      style: AnimateStyle.pulse,
+                      animation: _animationController,
+                      child: outlinedIcon(context, Icons.speaker, 200),
                     ),
               onTap: () {
                 Navigator.pop(context);
@@ -306,9 +312,10 @@ class InteractionPageState extends State<InteractionPage>
                       overflow: TextOverflow.clip,
                       maxLines: 100,
                     )
-                  : AnimateStyles.bounce(
-                      _animationController,
-                      outlinedIcon(context, Icons.check, 200),
+                  : AnimateStyled(
+                      style: AnimateStyle.bounce,
+                      animation: _animationController,
+                      child: outlinedIcon(context, Icons.check, 200),
                     ),
               onTap: () {
                 deferredActionQueue.add(DeferredAction(ActionKind.initialize));
@@ -317,9 +324,10 @@ class InteractionPageState extends State<InteractionPage>
             ),
             // 7: Error phase
             GestureDetector(
-              child: AnimateStyles.pulse(
-                _animationController,
-                outlinedIcon(context, Icons.warning, 200),
+              child: AnimateStyled(
+                style: AnimateStyle.pulse,
+                animation: _animationController,
+                child: outlinedIcon(context, Icons.warning, 200),
               ),
               onTap: () {
                 deferredActionQueue.add(DeferredAction(ActionKind.initialize));

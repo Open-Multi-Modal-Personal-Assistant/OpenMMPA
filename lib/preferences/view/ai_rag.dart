@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:inspector_gadget/l10n/l10n.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
 import 'package:inspector_gadget/preferences/view/pref_integer.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 class AiRagPreferencesPage extends StatelessWidget {

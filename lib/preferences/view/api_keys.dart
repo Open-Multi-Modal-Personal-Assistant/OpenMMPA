@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inspector_gadget/l10n/l10n.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 class ApiKeysPreferencesPage extends StatefulWidget {
@@ -33,7 +33,7 @@ class ApiKeysPreferencesPageState extends State<ApiKeysPreferencesPage> {
       PrefButton(
         onTap: () async {
           final prefService = PrefService.of(context);
-          final result = await FilePicker.platform.pickFiles();
+          final result = await FilePicker.pickFiles();
           if (result != null && result.files.single.path != null) {
             final apiKeysCsvFile = File(result.files.single.path!);
             final csvLines = await apiKeysCsvFile.readAsLines();

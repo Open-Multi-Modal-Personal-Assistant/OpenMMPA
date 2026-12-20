@@ -43,7 +43,7 @@ class MFile {
         mimeType == 'application/binary';
   }
 
-  Future<Uint8List> content() async {
+  Future<Uint8List> content() {
     return xFile.readAsBytes();
   }
 

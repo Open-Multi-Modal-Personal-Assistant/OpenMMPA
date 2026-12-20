@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:inspector_gadget/camera/service/page_state.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:watch_it/watch_it.dart';
 

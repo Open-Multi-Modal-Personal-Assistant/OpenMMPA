@@ -1,7 +1,7 @@
 name: inspector_gadget
 
 concurrency:
-  group: $-$
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 on:

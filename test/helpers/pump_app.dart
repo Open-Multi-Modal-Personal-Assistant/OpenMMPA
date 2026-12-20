@@ -1,18 +1,21 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:inspector_gadget/l10n/arb/app_localizations.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 extension PumpApp on WidgetTester {
-  Future<void> pumpApp(Widget widget) async {
+  Future<void> pumpApp(Widget widget) {
     final mockPreferences = GetIt.I.get<PreferencesService>();
     return pumpWidget(
       PrefService(
         service: mockPreferences.prefService!,
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: const [
+            ...AppLocalizations.localizationsDelegates,
+            GlobalMaterialLocalizations.delegate,
+          ],
           supportedLocales: AppLocalizations.supportedLocales,
           home: widget,
         ),

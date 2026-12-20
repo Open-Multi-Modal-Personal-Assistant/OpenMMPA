@@ -2,7 +2,7 @@ import 'package:adaptive_dialog/adaptive_dialog.dart';
 import 'package:flutter/widgets.dart';
 import 'package:inspector_gadget/l10n/l10n.dart';
 
-Future<OkCancelResult> okCancelAlertDialog(BuildContext context) async {
+Future<OkCancelResult> okCancelAlertDialog(BuildContext context) {
   final l10n = context.l10n;
   return showOkCancelAlertDialog(
     context: context,

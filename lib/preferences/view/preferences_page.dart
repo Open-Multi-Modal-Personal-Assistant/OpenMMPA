@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:inspector_gadget/database/view/history_page.dart';
 import 'package:inspector_gadget/database/view/personalization_page.dart';
 import 'package:inspector_gadget/l10n/l10n.dart';
@@ -6,6 +5,7 @@ import 'package:inspector_gadget/preferences/view/ai_rag.dart';
 import 'package:inspector_gadget/preferences/view/api_keys.dart';
 import 'package:inspector_gadget/preferences/view/speech_services.dart';
 import 'package:inspector_gadget/preferences/view/system.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:tuple/tuple.dart';
 

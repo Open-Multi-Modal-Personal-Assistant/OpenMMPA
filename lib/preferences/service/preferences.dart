@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:firebase_ai/firebase_ai.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:strings/strings.dart';
 
@@ -118,7 +118,7 @@ class PreferencesService with ChangeNotifier {
     final savedVolume = prefService?.get<int>(volumeTag) ?? volumeDefault;
     if (savedVolume < 0 || savedVolume > 100) {
       debugPrint('Out of bounds volume $savedVolume reset to $volumeDefault');
-      prefService?.set(volumeTag, volumeDefault);
+      await prefService?.set(volumeTag, volumeDefault);
     }
 
     return this;

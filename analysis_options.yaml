@@ -6,3 +6,6 @@ linter:
 analyzer:
   exclude:
     - /**.g.dart
+    - lib/l10n/arb/app_localizations*.dart
+    - build/**
+    - android/**

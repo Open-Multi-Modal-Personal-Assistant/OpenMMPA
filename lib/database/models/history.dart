@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:inspector_gadget/common/constants.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:objectbox/objectbox.dart';
 
 @Entity()

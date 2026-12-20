@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:inspector_gadget/l10n/l10n.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
 import 'package:inspector_gadget/speech/service/stt.dart';
 import 'package:inspector_gadget/speech/service/tts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 class SpeechServicesPreferencesPage extends StatelessWidget {

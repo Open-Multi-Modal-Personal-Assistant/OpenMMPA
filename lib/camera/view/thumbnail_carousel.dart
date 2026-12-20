@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'dart:math' as m;
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:gap/gap.dart';
@@ -12,6 +11,7 @@ import 'package:inspector_gadget/camera/service/page_state.dart';
 import 'package:inspector_gadget/camera/view/page_indicator.dart';
 import 'package:inspector_gadget/common/ok_cancel_alert_dialog.dart';
 import 'package:inspector_gadget/speech/view/tts_mixin.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -66,12 +66,10 @@ class ThumbnailCarouselState extends State<ThumbnailCarouselWidget>
   }
 
   void handleSemanticSwipe(int dir) {
-    unawaited(
-      pageController.animateToPage(
-        (pageController.page ?? 0).round() + dir,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      ),
+    pageController.animateToPage(
+      (pageController.page ?? 0).round() + dir,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
     );
   }
 
@@ -198,9 +196,11 @@ class ThumbnailCarouselState extends State<ThumbnailCarouselWidget>
     final commandButtons = <Widget>[
       if (pageCount > 0)
         IconButton.filledTonal(
-          onPressed: () async => pageCount > 0
-              ? onDeleteMediaClicked(pageCount, currentPage)
-              : null,
+          onPressed: () async {
+            if (pageCount > 0) {
+              await onDeleteMediaClicked(pageCount, currentPage);
+            }
+          },
           icon: const Icon(Icons.clear, color: Colors.red),
         )
       else
@@ -273,7 +273,9 @@ class ThumbnailCarouselState extends State<ThumbnailCarouselWidget>
     return Center(
       child: IconButton.filledTonal(
         onPressed: newPosition >= 0 && newPosition < widget.files.length
-            ? () async => incrementPage(dir)
+            ? () async {
+                await incrementPage(dir);
+              }
             : null,
         icon: Icon(dir < 0 ? Icons.chevron_left : Icons.chevron_right),
       ),

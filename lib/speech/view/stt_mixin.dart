@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:inspector_gadget/common/base_state.dart';
 import 'package:inspector_gadget/common/constants.dart';
@@ -12,6 +11,7 @@ import 'package:inspector_gadget/common/deferred_action.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
 import 'package:inspector_gadget/speech/service/stt.dart';
 import 'package:inspector_gadget/speech/service/transcription_list.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -223,14 +223,14 @@ mixin SttMixin {
         partialResults: false,
         autoPunctuation: true,
         enableHapticFeedback: true,
+        listenFor: const Duration(seconds: PreferencesService.listenForDefault),
+        pauseFor: const Duration(seconds: PreferencesService.pauseForDefault),
+        localeId: inputLocale,
       );
 
       final sttService = GetIt.I.get<SttService>();
       await sttService.speech.listen(
         onResult: resultListener,
-        listenFor: const Duration(seconds: PreferencesService.listenForDefault),
-        pauseFor: const Duration(seconds: PreferencesService.pauseForDefault),
-        localeId: inputLocale,
         onSoundLevelChange: soundLevelListener,
         listenOptions: options,
       );

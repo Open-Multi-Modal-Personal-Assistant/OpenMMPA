@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:inspector_gadget/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tuple/tuple.dart';
 
 Future<void> legendDialog(

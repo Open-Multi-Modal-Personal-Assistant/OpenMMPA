@@ -1,9 +1,7 @@
-import 'dart:async';
 import 'dart:developer';
 import 'dart:math' as math;
 
 import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:inspector_gadget/camera/view/camera_page.dart';
 import 'package:inspector_gadget/common/constants.dart';
@@ -12,6 +10,7 @@ import 'package:inspector_gadget/database/view/personalization_page.dart';
 import 'package:inspector_gadget/interaction/view/interaction_page.dart';
 import 'package:inspector_gadget/l10n/l10n.dart';
 import 'package:inspector_gadget/preferences/view/preferences_page.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tuple/tuple.dart';
 
 class MainPage extends StatefulWidget {
@@ -42,13 +41,11 @@ class MainPageState extends State<MainPage> {
   }
 
   void navigateWithMode(BuildContext context, InteractionMode interactionMode) {
-    unawaited(
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) =>
-              InteractionPage(interactionMode, mediaFiles: const []),
-        ),
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) =>
+            InteractionPage(interactionMode, mediaFiles: const []),
       ),
     );
   }
@@ -134,28 +131,30 @@ class MainPageState extends State<MainPage> {
               child: IconButton.filledTonal(
                 key: const Key(helpKey),
                 icon: Icon(Icons.help, size: iconSize),
-                onPressed: () async => legendDialog(context, [
-                  Tuple2<IconData, String>(
-                    Icons.chat,
-                    l10n.uniModalButtonDescription,
-                  ),
-                  Tuple2<IconData, String>(
-                    Icons.video_chat,
-                    l10n.multiModalButtonDescription,
-                  ),
-                  Tuple2<IconData, String>(
-                    Icons.translate,
-                    l10n.translateButtonDescription,
-                  ),
-                  Tuple2<IconData, String>(
-                    Icons.person_add,
-                    l10n.personalizationButtonDescription,
-                  ),
-                  Tuple2<IconData, String>(
-                    Icons.settings,
-                    l10n.preferencesButtonDescription,
-                  ),
-                ]),
+                onPressed: () async {
+                  await legendDialog(context, [
+                    Tuple2<IconData, String>(
+                      Icons.chat,
+                      l10n.uniModalButtonDescription,
+                    ),
+                    Tuple2<IconData, String>(
+                      Icons.video_chat,
+                      l10n.multiModalButtonDescription,
+                    ),
+                    Tuple2<IconData, String>(
+                      Icons.translate,
+                      l10n.translateButtonDescription,
+                    ),
+                    Tuple2<IconData, String>(
+                      Icons.person_add,
+                      l10n.personalizationButtonDescription,
+                    ),
+                    Tuple2<IconData, String>(
+                      Icons.settings,
+                      l10n.preferencesButtonDescription,
+                    ),
+                  ]);
+                },
               ),
             ),
           ],

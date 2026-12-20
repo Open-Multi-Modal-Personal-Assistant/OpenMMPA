@@ -4,7 +4,6 @@ import 'dart:math' as m;
 
 import 'package:camera/camera.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:inspector_gadget/camera/service/m_file.dart';
 import 'package:inspector_gadget/camera/service/page_state.dart';
 import 'package:inspector_gadget/camera/view/audio_recording_widget.dart';
@@ -18,6 +17,7 @@ import 'package:inspector_gadget/outlined_icon.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
 import 'package:inspector_gadget/speech/service/stt.dart';
 import 'package:inspector_gadget/speech/service/tts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:watch_it/watch_it.dart';
 
 class CameraPage extends WatchingStatefulWidget {
@@ -264,7 +264,9 @@ class CameraPageState extends State<CameraPage>
             color: Colors.blue,
           ),
           color: Colors.transparent,
-          onPressed: () async => onRecordAudioButtonPressed(context),
+          onPressed: () async {
+            await onRecordAudioButtonPressed(context);
+          },
         ),
         IconButton(
           onPressed: () => onMoveOnButtonPressed(context),
@@ -748,7 +750,9 @@ class CameraPageState extends State<CameraPage>
       for (final cameraDescription in cameras) {
         toggles.add(
           IconButton(
-            onPressed: () async => onNewCameraSelected(cameraDescription),
+            onPressed: () async {
+              await onNewCameraSelected(cameraDescription);
+            },
             icon: outlinedIcon(
               context,
               getCameraLensIcon(cameraDescription.lensDirection),
@@ -803,7 +807,7 @@ class CameraPageState extends State<CameraPage>
     unawaited(cameraController!.setFocusPoint(offset));
   }
 
-  Future<void> onNewCameraSelected(CameraDescription cameraDescription) async {
+  Future<void> onNewCameraSelected(CameraDescription cameraDescription) {
     if (cameraController != null) {
       return cameraController!.setDescription(cameraDescription);
     } else {
@@ -915,39 +919,39 @@ class CameraPageState extends State<CameraPage>
 
   void onSettingsButtonPressed() {
     if (settingsControlRowAnimationController.value == 1) {
-      unawaited(settingsControlRowAnimationController.reverse());
+      settingsControlRowAnimationController.reverse();
     } else {
-      unawaited(settingsControlRowAnimationController.forward());
+      settingsControlRowAnimationController.forward();
     }
   }
 
   void onFlashModeButtonPressed() {
     if (flashModeControlRowAnimationController.value == 1) {
-      unawaited(flashModeControlRowAnimationController.reverse());
+      flashModeControlRowAnimationController.reverse();
     } else {
-      unawaited(flashModeControlRowAnimationController.forward());
-      unawaited(exposureModeControlRowAnimationController.reverse());
-      unawaited(focusModeControlRowAnimationController.reverse());
+      flashModeControlRowAnimationController.forward();
+      exposureModeControlRowAnimationController.reverse();
+      focusModeControlRowAnimationController.reverse();
     }
   }
 
   void onExposureModeButtonPressed() {
     if (exposureModeControlRowAnimationController.value == 1) {
-      unawaited(exposureModeControlRowAnimationController.reverse());
+      exposureModeControlRowAnimationController.reverse();
     } else {
-      unawaited(exposureModeControlRowAnimationController.forward());
-      unawaited(flashModeControlRowAnimationController.reverse());
-      unawaited(focusModeControlRowAnimationController.reverse());
+      exposureModeControlRowAnimationController.forward();
+      flashModeControlRowAnimationController.reverse();
+      focusModeControlRowAnimationController.reverse();
     }
   }
 
   void onFocusModeButtonPressed() {
     if (focusModeControlRowAnimationController.value == 1) {
-      unawaited(focusModeControlRowAnimationController.reverse());
+      focusModeControlRowAnimationController.reverse();
     } else {
-      unawaited(focusModeControlRowAnimationController.forward());
-      unawaited(flashModeControlRowAnimationController.reverse());
-      unawaited(exposureModeControlRowAnimationController.reverse());
+      focusModeControlRowAnimationController.forward();
+      flashModeControlRowAnimationController.reverse();
+      exposureModeControlRowAnimationController.reverse();
     }
   }
 
@@ -1106,7 +1110,7 @@ class CameraPageState extends State<CameraPage>
     }
 
     try {
-      return cameraController?.stopVideoRecording();
+      return await cameraController?.stopVideoRecording();
     } on CameraException catch (e) {
       log('stopVideoRecording error', error: e);
       return null;
@@ -1217,7 +1221,7 @@ class CameraPageState extends State<CameraPage>
   }
 
   Future<void> onAttachFileButtonPressed() async {
-    final result = await FilePicker.platform.pickFiles();
+    final result = await FilePicker.pickFiles();
     if (result != null && result.files.isNotEmpty) {
       var added = false;
       for (final file in result.files) {

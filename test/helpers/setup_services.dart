@@ -1,6 +1,5 @@
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:fl_location/fl_location.dart';
-import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:inspector_gadget/ai/service/ai_service.dart';
 import 'package:inspector_gadget/camera/service/page_state.dart';
@@ -15,6 +14,7 @@ import 'package:inspector_gadget/location/service/location.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
 import 'package:inspector_gadget/speech/service/stt.dart';
 import 'package:inspector_gadget/speech/service/tts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:statemachine/statemachine.dart' as sm;

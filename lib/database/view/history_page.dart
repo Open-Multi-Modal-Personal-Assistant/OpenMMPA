@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_easy_animations/flutter_easy_animations.dart';
 import 'package:inspector_gadget/common/base_state.dart';
 import 'package:inspector_gadget/common/deferred_action.dart';
@@ -14,6 +13,7 @@ import 'package:inspector_gadget/speech/service/stt.dart';
 import 'package:inspector_gadget/speech/service/tts.dart';
 import 'package:inspector_gadget/speech/view/tts_mixin.dart';
 import 'package:listview_utils_plus/listview_utils_plus.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:watch_it/watch_it.dart';
 
 class HistoryPage extends WatchingStatefulWidget {
@@ -52,7 +52,7 @@ class HistoryPageState extends State<HistoryPage>
       duration: const Duration(seconds: 2),
       vsync: this,
     );
-    unawaited(_animationController.repeat(reverse: true));
+    _animationController.repeat(reverse: true);
 
     WidgetsBinding.instance.addObserver(this);
 
@@ -156,20 +156,23 @@ class HistoryPageState extends State<HistoryPage>
             },
           ),
           // 1: TTS phase
-          AnimateStyles.pulse(
-            _animationController,
-            const Icon(Icons.transcribe, size: 220),
+          AnimateStyled(
+            style: AnimateStyle.pulse,
+            animation: _animationController,
+            child: const Icon(Icons.transcribe, size: 220),
           ),
           // 2: Playback phase
-          AnimateStyles.pulse(
-            _animationController,
-            const Icon(Icons.speaker, size: 220),
+          AnimateStyled(
+            style: AnimateStyle.pulse,
+            animation: _animationController,
+            child: const Icon(Icons.speaker, size: 220),
           ),
           // 7: Error phase
           GestureDetector(
-            child: AnimateStyles.pulse(
-              _animationController,
-              const Icon(Icons.warning, size: 220),
+            child: AnimateStyled(
+              style: AnimateStyle.pulse,
+              animation: _animationController,
+              child: const Icon(Icons.warning, size: 220),
             ),
             onTap: () => GetIt.I.get<HistoryState>().setState(
               StateBase.browsingStateLabel,

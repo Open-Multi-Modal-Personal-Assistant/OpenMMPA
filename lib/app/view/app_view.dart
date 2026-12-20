@@ -1,10 +1,10 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 import 'package:inspector_gadget/common/locale_ex.dart';
 import 'package:inspector_gadget/l10n/arb/app_localizations.dart';
 import 'package:inspector_gadget/main/view/main_page.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 
@@ -23,6 +23,7 @@ class AppView extends StatelessWidget with WatchItMixin {
 
     final localizationDelegates = [
       ...AppLocalizations.localizationsDelegates,
+      GlobalMaterialLocalizations.delegate,
       const LocaleNamesLocalizationsDelegate(),
     ];
 
