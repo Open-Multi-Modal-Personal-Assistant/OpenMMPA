@@ -16,7 +16,7 @@ import 'package:video_player/video_player.dart';
 import 'package:watch_it/watch_it.dart';
 
 class ThumbnailCarouselWidget extends WatchingStatefulWidget {
-  const ThumbnailCarouselWidget(this.files, {super.key});
+  const new(this.files, {super.key});
 
   final List<MFile> files;
 

@@ -1,7 +1,7 @@
 import 'package:inspector_gadget/common/base_state.dart';
 
 class PersonalizationState extends StateBase {
-  PersonalizationState() : super(StateBase.browsingStateLabel) {
+  new() : super(StateBase.browsingStateLabel) {
     final browsingState = newStartState(StateBase.browsingStateLabel);
 
     stateMap = {

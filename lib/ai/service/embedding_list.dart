@@ -1,9 +1,9 @@
 import 'package:inspector_gadget/common/constants.dart';
 
 class Embeddings {
-  Embeddings();
+  new();
 
-  Embeddings.fromJson(Map<String, Object?> embeddingMap) {
+  new fromJson(Map<String, Object?> embeddingMap) {
     textEmbeddings.clear();
     if (embeddingMap.containsKey('text') && embeddingMap['text'] != null) {
       final embeddingsList = embeddingMap['text']! as List<dynamic>;

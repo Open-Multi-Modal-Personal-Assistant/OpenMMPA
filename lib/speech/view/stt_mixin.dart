@@ -133,9 +133,8 @@ mixin SttMixin {
       } else {
         final ctx = context;
         if (ctx.mounted) {
-          ScaffoldMessenger.of(
-            ctx,
-          ).showSnackBar(const SnackBar(content: Text('Recording error')));
+          ScaffoldMessenger.of(ctx)
+              .showSnackBar(const SnackBar(content: Text('Recording error')));
         }
 
         log('Error during stop speech recording, path $recordingFilePath');

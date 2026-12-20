@@ -29,7 +29,7 @@ import 'package:strings/strings.dart';
 import 'package:translator/translator.dart';
 
 class AiService with FirebaseMixin, ToolsMixin {
-  AiService() {
+  new() {
     watermark = DateTime.now();
   }
 

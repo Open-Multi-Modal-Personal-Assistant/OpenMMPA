@@ -1,7 +1,7 @@
 import 'package:inspector_gadget/common/base_state.dart';
 
 class HistoryState extends StateBase {
-  HistoryState() : super(StateBase.browsingStateLabel) {
+  new() : super(StateBase.browsingStateLabel) {
     final browsingState = newStartState(StateBase.browsingStateLabel);
 
     stateMap = {

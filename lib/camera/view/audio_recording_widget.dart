@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:watch_it/watch_it.dart';
 
 class AudioRecordingWidget extends WatchingStatefulWidget {
-  const AudioRecordingWidget({super.key});
+  const new({super.key});
 
   @override
   State<AudioRecordingWidget> createState() => AudioRecordingState();

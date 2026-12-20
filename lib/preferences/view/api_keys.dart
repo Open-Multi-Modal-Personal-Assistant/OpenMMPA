@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 class ApiKeysPreferencesPage extends StatefulWidget {
-  const ApiKeysPreferencesPage({super.key});
+  const new({super.key});
 
   @override
   State<ApiKeysPreferencesPage> createState() => ApiKeysPreferencesPageState();
@@ -33,9 +33,9 @@ class ApiKeysPreferencesPageState extends State<ApiKeysPreferencesPage> {
       PrefButton(
         onTap: () async {
           final prefService = PrefService.of(context);
-          final result = await FilePicker.pickFiles();
-          if (result != null && result.files.single.path != null) {
-            final apiKeysCsvFile = File(result.files.single.path!);
+          final pickedFiles = await FilePicker.pickFiles();
+          if (pickedFiles.isNotEmpty && pickedFiles.single.path != null) {
+            final apiKeysCsvFile = File(pickedFiles.single.path!);
             final csvLines = await apiKeysCsvFile.readAsLines();
             final preferencesMap = <String, String>{};
             for (final csvLine in csvLines) {

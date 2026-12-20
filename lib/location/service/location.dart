@@ -5,7 +5,7 @@ import 'package:fl_location/fl_location.dart';
 import 'package:flutter/foundation.dart';
 
 class LocationService with ChangeNotifier {
-  LocationService() {
+  new() {
     final now = DateTime.now();
     mockLocation = Location(
       latitude: 36.7420,

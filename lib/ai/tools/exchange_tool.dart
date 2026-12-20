@@ -8,7 +8,7 @@ import 'package:inspector_gadget/ai/tools/function_tool.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
 
 class ExchangeTool implements FunctionTool {
-  ExchangeTool({http.Client? httpClient}) : _httpClient = httpClient;
+  new({this._httpClient});
 
   static const _requestTimeout = Duration(seconds: 10);
 

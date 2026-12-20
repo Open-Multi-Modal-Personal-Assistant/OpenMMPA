@@ -3,7 +3,7 @@ import 'package:objectbox/objectbox.dart';
 
 @Entity()
 class Personalization {
-  Personalization(this.content, this.locale) {
+  new(this.content, this.locale) {
     dateTime = DateTime.now();
   }
 

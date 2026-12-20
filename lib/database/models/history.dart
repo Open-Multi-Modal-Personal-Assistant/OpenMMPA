@@ -4,7 +4,7 @@ import 'package:objectbox/objectbox.dart';
 
 @Entity()
 class History {
-  History(
+  new(
     this.role,
     this.mode,
     this.content,

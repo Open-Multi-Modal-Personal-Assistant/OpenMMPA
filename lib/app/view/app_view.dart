@@ -9,7 +9,7 @@ import 'package:pref/pref.dart';
 import 'package:watch_it/watch_it.dart';
 
 class AppView extends StatelessWidget with WatchItMixin {
-  const AppView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

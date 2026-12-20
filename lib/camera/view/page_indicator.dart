@@ -4,7 +4,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:watch_it/watch_it.dart';
 
 class AppPageIndicator extends WatchingStatefulWidget {
-  const AppPageIndicator({
+  const new({
     required this.controller,
     super.key,
     this.onDotPressed,

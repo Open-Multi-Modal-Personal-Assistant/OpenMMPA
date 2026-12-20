@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 class PageState with ChangeNotifier {
-  PageState(this._pageCount);
+  new(this._pageCount);
 
   int _pageCount;
   int pageIndex = -1;

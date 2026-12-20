@@ -1,7 +1,7 @@
 import 'package:inspector_gadget/common/base_state.dart';
 
 class CaptureState extends StateBase {
-  CaptureState() : super(previewStateLabel) {
+  new() : super(previewStateLabel) {
     final previewState = newStartState(previewStateLabel);
 
     stateMap = {

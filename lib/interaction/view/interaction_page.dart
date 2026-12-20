@@ -27,11 +27,7 @@ import 'package:watch_it/watch_it.dart';
 enum InteractionMode { textChat, translate, imageChat }
 
 class InteractionPage extends WatchingStatefulWidget {
-  const InteractionPage(
-    this.interactionMode, {
-    required this.mediaFiles,
-    super.key,
-  });
+  const new(this.interactionMode, {required this.mediaFiles, super.key});
 
   final InteractionMode interactionMode;
   final List<MFile> mediaFiles;

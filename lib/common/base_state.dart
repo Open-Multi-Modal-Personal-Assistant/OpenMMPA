@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:statemachine/statemachine.dart';
 
 abstract class StateBase extends Machine<String> with ChangeNotifier {
-  StateBase(String defaultLabel) {
+  new(String defaultLabel) {
     StateBase.defaultStateLabel = defaultLabel;
     start();
   }

@@ -1,9 +1,9 @@
 import 'package:collection/collection.dart';
 
 class Transcription {
-  Transcription(this.transcription, this.language);
+  new(this.transcription, this.language);
 
-  factory Transcription.fromJson(Map<String, String> json) {
+  factory fromJson(Map<String, String> json) {
     return Transcription(json['transcription'] ?? '', json['language'] ?? '');
   }
 
@@ -12,9 +12,9 @@ class Transcription {
 }
 
 class Transcriptions {
-  Transcriptions();
+  new();
 
-  Transcriptions.fromJson(List<Object?> transcriptList) {
+  new fromJson(List<Object?> transcriptList) {
     transcriptions.clear();
     final stringList = transcriptList.nonNulls
         .map((e) => e as String)

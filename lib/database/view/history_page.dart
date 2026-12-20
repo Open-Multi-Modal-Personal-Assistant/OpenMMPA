@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:adaptive_dialog/adaptive_dialog.dart';
 import 'package:flutter_easy_animations/flutter_easy_animations.dart';
 import 'package:inspector_gadget/common/base_state.dart';
@@ -17,7 +18,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:watch_it/watch_it.dart';
 
 class HistoryPage extends WatchingStatefulWidget {
-  const HistoryPage({super.key});
+  const new({super.key});
 
   @override
   State<HistoryPage> createState() => HistoryPageState();

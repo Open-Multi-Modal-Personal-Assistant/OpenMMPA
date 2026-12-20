@@ -18,7 +18,7 @@ MFileType fileTypeByMimeType(String mimeType) {
 
 /// An XFile together with a MIME type
 class MFile {
-  MFile(this.xFile, this.mimeType) {
+  new(this.xFile, this.mimeType) {
     fileType = fileTypeByMimeType(mimeType);
   }
 

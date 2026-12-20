@@ -12,7 +12,7 @@ import 'package:tuple/tuple.dart';
 typedef PageNavigation = Widget Function(BuildContext context);
 
 class PreferencesPage extends StatelessWidget {
-  const PreferencesPage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

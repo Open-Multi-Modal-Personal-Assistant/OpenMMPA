@@ -1,7 +1,7 @@
 import 'package:inspector_gadget/common/base_state.dart';
 
 class InteractionState extends StateBase {
-  InteractionState() : super(StateBase.waitingStateLabel) {
+  new() : super(StateBase.waitingStateLabel) {
     final waitingState = newStartState(StateBase.waitingStateLabel);
 
     stateMap = {

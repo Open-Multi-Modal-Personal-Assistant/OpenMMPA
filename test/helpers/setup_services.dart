@@ -21,29 +21,29 @@ import 'package:statemachine/statemachine.dart' as sm;
 
 import 'mock_preferences.dart';
 
-class MockState extends Mock implements sm.State<String> {}
+class MockState extends Mock implements sm.State<String>;
 
-class MockInteractionState extends Mock implements InteractionState {}
+class MockInteractionState extends Mock implements InteractionState;
 
-class MockSttService extends Mock implements SttService {}
+class MockSttService extends Mock implements SttService;
 
-class MockSpeechToText extends Mock implements SpeechToText {}
+class MockSpeechToText extends Mock implements SpeechToText;
 
-class MockTtsService extends Mock implements TtsService {}
+class MockTtsService extends Mock implements TtsService;
 
-class MockAiService extends Mock implements AiService {}
+class MockAiService extends Mock implements AiService;
 
-class MockDatabaseService extends Mock implements DatabaseService {}
+class MockDatabaseService extends Mock implements DatabaseService;
 
-class MockHeartRateService extends Mock implements HeartRateService {}
+class MockHeartRateService extends Mock implements HeartRateService;
 
-class MockLocationService extends Mock implements LocationService {}
+class MockLocationService extends Mock implements LocationService;
 
-class MockCaptureState extends Mock implements CaptureState {}
+class MockCaptureState extends Mock implements CaptureState;
 
-class MockPersonalizationState extends Mock implements PersonalizationState {}
+class MockPersonalizationState extends Mock implements PersonalizationState;
 
-class MockPageState extends Mock implements PageState {}
+class MockPageState extends Mock implements PageState;
 
 MockPreferencesService setUpServices() {
   var mockPreferences = MockPreferencesService();
@@ -52,16 +52,13 @@ MockPreferencesService setUpServices() {
     when(() => mockPreferences.llmDebugMode).thenReturn(true);
     when(() => mockPreferences.areSpeechServicesNative).thenReturn(true);
     when(() => mockPreferences.areNativeSpeechServicesLocal).thenReturn(false);
-    when(
-      () => mockPreferences.inputLocale,
-    ).thenReturn(PreferencesService.inputLocaleDefault);
+    when(() => mockPreferences.inputLocale)
+        .thenReturn(PreferencesService.inputLocaleDefault);
     when(() => mockPreferences.measureHeartRate).thenReturn(false);
-    when(
-      () => mockPreferences.outputLocale,
-    ).thenReturn(PreferencesService.outputLocaleDefault);
-    when(
-      () => mockPreferences.appLocale,
-    ).thenReturn(PreferencesService.appLocaleDefault);
+    when(() => mockPreferences.outputLocale)
+        .thenReturn(PreferencesService.outputLocaleDefault);
+    when(() => mockPreferences.appLocale)
+        .thenReturn(PreferencesService.appLocaleDefault);
     final mockPrefService = MockPrefService();
     when(() => mockPreferences.prefService).thenReturn(mockPrefService);
     GetIt.I.registerSingleton<PreferencesService>(mockPreferences);
@@ -75,18 +72,14 @@ MockPreferencesService setUpServices() {
     when(() => initialState.name).thenReturn(StateBase.waitingStateLabel);
     final InteractionState interactionState = MockInteractionState();
     when(() => interactionState.current).thenReturn(initialState);
-    when(
-      () => interactionState.setState(StateBase.waitingStateLabel),
-    ).thenReturn(StateBase.waitingStateLabel);
-    when(
-      () => interactionState.setState(StateBase.recordingStateLabel),
-    ).thenReturn(StateBase.recordingStateLabel);
-    when(
-      () => interactionState.setState(StateBase.llmStateLabel),
-    ).thenReturn(StateBase.llmStateLabel);
-    when(
-      () => interactionState.setState(StateBase.errorStateLabel),
-    ).thenReturn(StateBase.errorStateLabel);
+    when(() => interactionState.setState(StateBase.waitingStateLabel))
+        .thenReturn(StateBase.waitingStateLabel);
+    when(() => interactionState.setState(StateBase.recordingStateLabel))
+        .thenReturn(StateBase.recordingStateLabel);
+    when(() => interactionState.setState(StateBase.llmStateLabel))
+        .thenReturn(StateBase.llmStateLabel);
+    when(() => interactionState.setState(StateBase.errorStateLabel))
+        .thenReturn(StateBase.errorStateLabel);
     when(() => interactionState.stateIndex).thenReturn(0);
     when(() => interactionState.responseText).thenReturn('');
     when(interactionState.errorState).thenReturn(StateBase.errorStateLabel);
@@ -108,9 +101,8 @@ MockPreferencesService setUpServices() {
   if (!GetIt.I.isRegistered<TtsService>()) {
     final TtsService ttsService = MockTtsService();
     when(() => ttsService.languages).thenReturn([]);
-    when(
-      () => ttsService.matchLanguage(PreferencesService.inputLocaleDefault),
-    ).thenReturn(PreferencesService.outputLocaleDefault);
+    when(() => ttsService.matchLanguage(PreferencesService.inputLocaleDefault))
+        .thenReturn(PreferencesService.outputLocaleDefault);
     GetIt.I.registerSingleton<TtsService>(ttsService);
   }
 
@@ -193,9 +185,8 @@ MockPreferencesService setUpServices() {
     when(() => initialState.name).thenReturn(CaptureState.previewStateLabel);
     final CaptureState captureState = MockCaptureState();
     when(() => captureState.current).thenReturn(initialState);
-    when(
-      () => captureState.setState(CaptureState.previewStateLabel),
-    ).thenReturn(CaptureState.previewStateLabel);
+    when(() => captureState.setState(CaptureState.previewStateLabel))
+        .thenReturn(CaptureState.previewStateLabel);
     when(() => captureState.stateIndex).thenReturn(0);
     GetIt.I.registerSingleton<CaptureState>(captureState);
   }
@@ -206,9 +197,8 @@ MockPreferencesService setUpServices() {
     final PersonalizationState personalizationState =
         MockPersonalizationState();
     when(() => personalizationState.current).thenReturn(initialState);
-    when(
-      () => personalizationState.setState(StateBase.browsingStateLabel),
-    ).thenReturn(StateBase.browsingStateLabel);
+    when(() => personalizationState.setState(StateBase.browsingStateLabel))
+        .thenReturn(StateBase.browsingStateLabel);
     when(() => personalizationState.stateIndex).thenReturn(0);
     GetIt.I.registerSingleton<PersonalizationState>(personalizationState);
   }

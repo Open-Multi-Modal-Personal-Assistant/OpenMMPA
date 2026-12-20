@@ -4,7 +4,7 @@ import 'package:number_selector/number_selector.dart';
 import 'package:pref/pref.dart';
 
 class PrefInteger extends StatefulWidget {
-  const PrefInteger({
+  const new({
     required this.pref,
     required this.min,
     required this.max,

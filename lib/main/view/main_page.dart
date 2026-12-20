@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tuple/tuple.dart';
 
 class MainPage extends StatefulWidget {
-  const MainPage({super.key});
+  const new({super.key});
 
   @override
   State<MainPage> createState() => MainPageState();

@@ -3,7 +3,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 class ObjectBox {
-  ObjectBox._create(this.store) {
+  new _create(this.store) {
     // Any additional setup code, e.g. build queries.
   }
 

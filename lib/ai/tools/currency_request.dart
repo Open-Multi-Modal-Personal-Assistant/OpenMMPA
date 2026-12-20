@@ -1,9 +1,9 @@
 import 'package:dart_helper_utils/dart_helper_utils.dart';
 
 class CurrencyRequest {
-  CurrencyRequest(this.currencyDate, this.currencyFrom, this.currencyTo);
+  new(this.currencyDate, this.currencyFrom, this.currencyTo);
 
-  CurrencyRequest.fromJson(Map<String, Object?> jsonObject) {
+  new fromJson(Map<String, Object?> jsonObject) {
     for (final mapEntry in jsonObject.entries) {
       switch (mapEntry.key) {
         case 'currencyDate':

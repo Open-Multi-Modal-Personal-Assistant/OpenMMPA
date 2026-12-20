@@ -21,7 +21,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:watch_it/watch_it.dart';
 
 class CameraPage extends WatchingStatefulWidget {
-  const CameraPage({super.key});
+  const new({super.key});
 
   @override
   State<CameraPage> createState() => CameraPageState();
@@ -789,9 +789,8 @@ class CameraPageState extends State<CameraPage>
 
   void showInSnackBar(String message) {
     log(message);
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void onViewFinderTap(TapDownDetails details, BoxConstraints constraints) {
@@ -1221,10 +1220,10 @@ class CameraPageState extends State<CameraPage>
   }
 
   Future<void> onAttachFileButtonPressed() async {
-    final result = await FilePicker.pickFiles();
-    if (result != null && result.files.isNotEmpty) {
+    final pickedFiles = await FilePicker.pickFiles();
+    if (pickedFiles.isNotEmpty) {
       var added = false;
-      for (final file in result.files) {
+      for (final file in pickedFiles) {
         if (file.path != null && file.path!.isNotEmpty) {
           final mimeType = await MFile.obtainMimeType(file.xFile);
           final mFile = MFile(file.xFile, mimeType);

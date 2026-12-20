@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 class SpeechServicesPreferencesPage extends StatelessWidget {
-  const SpeechServicesPreferencesPage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

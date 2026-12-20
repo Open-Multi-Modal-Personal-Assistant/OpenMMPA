@@ -11,6 +11,6 @@ abstract class MockWithExpandedToString extends Mock {
 }
 
 class MockPrefService extends MockWithExpandedToString
-    implements BasePrefService {}
+    implements BasePrefService;
 
-class MockPreferencesService extends Mock implements PreferencesService {}
+class MockPreferencesService extends Mock implements PreferencesService;

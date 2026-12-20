@@ -1,9 +1,9 @@
 import 'package:dart_helper_utils/dart_helper_utils.dart';
 
 class GeoRequest {
-  GeoRequest(this.latitude, this.longitude, this.date);
+  new(this.latitude, this.longitude, this.date);
 
-  GeoRequest.fromJson(Map<String, Object?> jsonObject) {
+  new fromJson(Map<String, Object?> jsonObject) {
     for (final mapEntry in jsonObject.entries) {
       switch (mapEntry.key) {
         case 'latitude':

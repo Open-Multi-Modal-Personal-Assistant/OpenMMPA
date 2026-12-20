@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 
 class AiRagPreferencesPage extends StatelessWidget {
-  const AiRagPreferencesPage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

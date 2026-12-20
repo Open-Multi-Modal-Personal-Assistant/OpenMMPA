@@ -1,7 +1,7 @@
 enum ActionKind { initialize, speechTranscripted }
 
 class DeferredAction {
-  DeferredAction(
+  new(
     this.actionKind, {
     this.text = '',
     this.locale = '',
