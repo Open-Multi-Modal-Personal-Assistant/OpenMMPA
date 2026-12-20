@@ -4,8 +4,8 @@ version: 1.0.2+1
 publish_to: none
 
 environment:
-  sdk: ">=3.11.1"
-  flutter: ">=3.41.4"
+  sdk: ">=3.13.7"
+  flutter: ">=3.47.9"
 
 dependencies:
   adaptive_dialog: ^2.8.0
