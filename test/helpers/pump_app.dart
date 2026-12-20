@@ -17,6 +17,14 @@ extension PumpApp on WidgetTester {
             GlobalMaterialLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) {
+            // Bridges theme & localizations for legacy packages
+            // (e.g. listview_utils_plus).
+            // ignore: deprecated_member_use
+            return MaterialUiCompatibilityBridge(
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           home: widget,
         ),
       ),
