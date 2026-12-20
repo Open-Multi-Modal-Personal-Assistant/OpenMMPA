@@ -8,6 +8,17 @@ import 'package:inspector_gadget/ai/tools/function_tool.dart';
 import 'package:inspector_gadget/preferences/service/preferences.dart';
 
 class ExchangeTool implements FunctionTool {
+  ExchangeTool({http.Client? httpClient}) : _httpClient = httpClient;
+
+  static const _requestTimeout = Duration(seconds: 10);
+
+  final http.Client? _httpClient;
+
+  Future<http.Response> _httpGet(Uri uri) {
+    final request = _httpClient != null ? _httpClient.get(uri) : http.get(uri);
+    return request.timeout(_requestTimeout);
+  }
+
   @override
   bool isAvailable(PreferencesService preferences) {
     return true;
@@ -97,23 +108,32 @@ class ExchangeTool implements FunctionTool {
   Future<double> _fetchCurrencyExchangeRate(
     CurrencyRequest currencyRequest,
   ) async {
-    const frankfurterBaseUrl = 'api.frankfurter.app';
+    const frankfurterHost = 'api.frankfurter.dev';
     final formattedDate = currencyRequest.currencyDate.format('yyyy-MM-dd');
-    final frankfurterUrl = Uri.https(frankfurterBaseUrl, '/$formattedDate', {
-      'from': currencyRequest.currencyFrom,
-      'to': currencyRequest.currencyTo,
-      'amount': currencyRequest.amountFrom.toString(),
-    });
-    final exchangeResult = await http.get(frankfurterUrl);
-    if (exchangeResult.statusCode == 200) {
-      final exchangeJson =
-          json.decode(exchangeResult.body) as Map<String, dynamic>;
-      if (exchangeJson.containsKey('rates')) {
-        final rates = exchangeJson['rates'] as Map<String, dynamic>;
-        if (rates.containsKey(currencyRequest.currencyTo)) {
-          return rates[currencyRequest.currencyTo]! as double;
+    final frankfurterUrl = Uri(
+      scheme: 'https',
+      host: frankfurterHost,
+      pathSegments: [
+        'v2',
+        'rate',
+        currencyRequest.currencyFrom,
+        currencyRequest.currencyTo,
+      ],
+      queryParameters: {'date': formattedDate},
+    );
+    try {
+      final exchangeResult = await _httpGet(frankfurterUrl);
+      if (exchangeResult.statusCode == 200) {
+        final decoded = json.decode(exchangeResult.body);
+        if (decoded is Map<String, dynamic>) {
+          final rate = decoded['rate'];
+          if (rate is num && rate.isFinite && rate >= 0) {
+            return rate.toDouble() * currencyRequest.amountFrom;
+          }
         }
       }
+    } on Exception {
+      return 0.0;
     }
 
     return 0.0;
@@ -132,13 +152,19 @@ class ExchangeTool implements FunctionTool {
         'tsyms': currencyRequest.currencyTo,
       },
     );
-    final exchangeResult = await http.get(cryptoCompareUrl);
-    if (exchangeResult.statusCode == 200) {
-      final exchangeJson =
-          json.decode(exchangeResult.body) as Map<String, dynamic>;
-      if (exchangeJson.containsKey(currencyRequest.currencyTo)) {
-        return exchangeJson[currencyRequest.currencyTo]! as double;
+    try {
+      final exchangeResult = await _httpGet(cryptoCompareUrl);
+      if (exchangeResult.statusCode == 200) {
+        final decoded = json.decode(exchangeResult.body);
+        if (decoded is Map<String, dynamic>) {
+          final rate = decoded[currencyRequest.currencyTo];
+          if (rate is num && rate.isFinite && rate >= 0) {
+            return rate.toDouble();
+          }
+        }
       }
+    } on Exception {
+      return 0.0;
     }
 
     return 0.0;

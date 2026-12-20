@@ -6,6 +6,7 @@ class CurrencyRequest {
   CurrencyRequest.fromJson(Map<String, Object?> jsonObject) {
     for (final mapEntry in jsonObject.entries) {
       switch (mapEntry.key) {
+        case 'currencyDate':
         case 'date':
           final dateString = mapEntry.value as String?;
           final parsedDate = dateString?.tryToDateAutoFormat();
@@ -25,7 +26,7 @@ class CurrencyRequest {
             currencyTo = currency;
           }
         case 'amountFrom':
-          final amount = mapEntry.value as double?;
+          final amount = (mapEntry.value as num?)?.toDouble();
           if (amount != null) {
             amountFrom = amount;
           }
