@@ -8,7 +8,7 @@ environment:
   flutter: ">=3.47.9"
 
 dependencies:
-  adaptive_dialog: ^3.0.1
+  adaptive_dialog: ^3.1.0
   assorted_layout_widgets: ^13.3.3
   camera: ^0.12.2
   cloud_functions: ^7.2.0
