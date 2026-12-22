@@ -21,10 +21,10 @@ packages:
     dependency: "direct main"
     description:
       name: adaptive_dialog
-      sha256: cf9f7abef5727ae1e40d933e6649da419dd1869ea0af1af08fa7fe33daf716ea
+      sha256: e3148d86927ea89be78cbb4d1d895b35108ce82c3e1c4eeca80a6a454e39a1e7
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.1"
+    version: "3.1.0"
   align_positioned:
     dependency: transitive
     description:
