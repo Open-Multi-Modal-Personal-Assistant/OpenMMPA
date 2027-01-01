@@ -8,7 +8,7 @@ import vertexai
 
 from vertexai.language_models import TextEmbeddingInput, TextEmbeddingModel
 from vertexai.vision_models import Image as VMImage
-from vertexai.vision_models import MultiModalEmbeddingModel, MultiModalEmbeddingResponse
+from vertexai.vision_models import MultiModalEmbeddingModel
 from vertexai.vision_models import Video as VMVideo
 from vertexai.vision_models import VideoSegmentConfig
 
