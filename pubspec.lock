@@ -1542,10 +1542,10 @@ packages:
     dependency: "direct main"
     description:
       name: strings
-      sha256: "5eaa4285d0f8309233d0b9d7fa7c8bb3a811730d5055696660e9fe7e654b539b"
+      sha256: b7afb79c2a2f287263f23a621159e901cce35e3391d26f2415e40e811b885c3f
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.0"
+    version: "4.2.1"
   synchronized:
     dependency: transitive
     description:
